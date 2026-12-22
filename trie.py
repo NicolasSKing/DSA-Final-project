@@ -11,3 +11,14 @@ class TrieNode:
 class Trie:
     def __init__(self):
         self.root = TrieNode()
+
+    def insert(self, word, count):
+        node = self.root
+        for ch in word:
+            child = node.children.get(ch)
+            if child is None:
+                child = TrieNode()
+                node.children.put(ch, child)
+            node = child
+        node.count = count
+
