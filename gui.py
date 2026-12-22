@@ -160,3 +160,26 @@ class SearchApp:
         if not self.results:
             self.result_list.insert("end", "No results found.")
         self.show_text("Click a result to read the document.")
+
+        def use_correction(self, event):
+            if self.suggestion:
+                self.set_query(self.suggestion)
+
+        def show_document(self, event):
+            selected = self.result_list.curselection()
+            if not selected or not self.results:
+                return
+            name = self.results[selected[0]][0]
+            with open(os.path.join(DOCS, name), encoding="utf-8") as f:
+                self.show_text(f.read())
+
+        def show_text(self, text):
+            self.preview.config(state="normal")
+            self.preview.delete("1.0", "end")
+            self.preview.insert("1.0", text)
+            self.preview.config(state="disabled")
+
+    if __name__ == "__main__":
+        root = tk.Tk()
+        SearchApp(root)
+        root.mainloop()
