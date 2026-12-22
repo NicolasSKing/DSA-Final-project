@@ -133,3 +133,30 @@ class SearchApp:
         words = tokenize(self.entry.get())
         words[-1] = self.dropdown.get(selected[0])
         self.set_query(" ".join(words))
+
+    def set_query(self, text):
+        self.entry.delete(0, "end")
+        self.entry.insert(0, text)
+        self.entry.focus()
+        self.search()
+
+    def search(self):
+        self.dropdown.pack_forget()
+        query = self.entry.get()
+
+        words = tokenize(query)
+        fixed = []
+        for word in words:
+            limit = 1 if len(word) <= 3 else 2
+            fixed.append(correct(word, self.vocabulary, limit) or word)
+        self.suggestion = " ".join(fixed) if fixed != words else ""
+        self.did_you_mean.config(
+            text=f"Did you mean: {self.suggestion}?" if self.suggestion else "")
+
+        self.results = self.idx.search(query)
+        self.result_list.delete(0, "end")
+        for rank, (name, score) in enumerate(self.results, 1):
+            self.result_list.insert("end", f"  {rank:>2}.  {name}    (score {score:.4f})")
+        if not self.results:
+            self.result_list.insert("end", "No results found.")
+        self.show_text("Click a result to read the document.")
