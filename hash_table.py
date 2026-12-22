@@ -29,4 +29,16 @@ class HashTable:
                 return v
         return default
 
+    def items(self):
+        for bucket in self.buckets:
+            for k, v in bucket:
+                yield k, v
+
+    def _resize(self):
+        old = list(self.items())
+        self.capacity *= 2
+        self.size = 0
+        self.buckets = [[] for _ in range(self.capacity)]
+        for k, v in old:
+            self.put(k, v)
 
