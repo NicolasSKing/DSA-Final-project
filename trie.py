@@ -22,3 +22,15 @@ class Trie:
             node = child
         node.count = count
 
+
+    def suggest(self, prefix, limit=5):
+        """Words starting with prefix, most frequent first."""
+        node = self.root
+        for ch in prefix.lower():
+            node = node.children.get(ch)
+            if node is None:
+                return []
+        found = []
+        self._collect(node, prefix.lower(), found)
+        found = merge_sort(found, key=lambda f: (-f[1], f[0]))
+        return [word for word, count in found[:limit]]
