@@ -101,3 +101,21 @@ class SearchApp:
         self.result_list.delete(0, "end")
         self.show_text("")
         self.entry.focus()
+
+    def on_type(self, event):
+        if event.keysym in ("Return", "Down", "Up"):
+            return
+        text = self.entry.get()
+        words = tokenize(text)
+        # suggest only while the last word is still being typed
+        if not words or not text[-1].isalnum():
+            self.dropdown.pack_forget()
+            return
+        suggestions = self.trie.suggest(words[-1])
+        self.dropdown.delete(0, "end")
+        for word in suggestions:
+            self.dropdown.insert("end", word)
+        if suggestions:
+            self.dropdown.pack(fill="x", padx=70, before=self.did_you_mean)
+        else:
+            self.dropdown.pack_forget()
