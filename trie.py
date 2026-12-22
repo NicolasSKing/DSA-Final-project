@@ -34,3 +34,9 @@ class Trie:
         self._collect(node, prefix.lower(), found)
         found = merge_sort(found, key=lambda f: (-f[1], f[0]))
         return [word for word, count in found[:limit]]
+
+    def _collect(self, node, word, found):
+        if node.count > 0:
+            found.append((word, node.count))
+        for ch, child in node.children.items():
+            self._collect(child, word + ch, found)
