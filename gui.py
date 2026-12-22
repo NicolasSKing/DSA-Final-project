@@ -72,3 +72,23 @@ class SearchApp:
         self.did_you_mean.bind("<Button-1>", self.use_correction)
         self.result_list.bind("<<ListboxSelect>>", self.show_document)
         self.entry.focus()
+
+    def draw_bar(self, event):
+        width = event.width
+        self.bar.delete("shape")
+        # pill = two circles joined by a rectangle
+        for x in (0, width - 64):
+            self.bar.create_oval(x, 0, x + 63, 63, fill=DARK, outline=DARK, tags="shape")
+        self.bar.create_rectangle(32, 0, width - 32, 64, fill=DARK, outline=DARK,
+                                  tags="shape")
+        # magnifying glass (click to search)
+        self.bar.create_oval(24, 20, 42, 38, outline="white", width=3,
+                             tags=("shape", "find"))
+        self.bar.create_line(40, 36, 49, 45, fill="white", width=3,
+                             tags=("shape", "find"))
+        # X button (click to clear)
+        self.bar.create_text(width - 36, 31, text="\u2715", fill="white",
+                             font=("Segoe UI", 14), tags=("shape", "clear"))
+        self.bar.tag_bind("find", "<Button-1>", lambda e: self.search())
+        self.bar.tag_bind("clear", "<Button-1>", lambda e: self.clear())
+        self.bar.itemconfig(self.entry_window, width=max(width - 140, 50))
