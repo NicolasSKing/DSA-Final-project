@@ -179,7 +179,7 @@ class SearchApp:
             self.preview.insert("1.0", text)
             self.preview.config(state="disabled")
 
-    if __name__ == "__main__":
-        root = tk.Tk()
-        SearchApp(root)
-        root.mainloop()
+if __name__ == "__main__":
+    root = tk.Tk()
+    SearchApp(root)
+    root.mainloop()
