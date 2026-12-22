@@ -92,3 +92,12 @@ class SearchApp:
         self.bar.tag_bind("find", "<Button-1>", lambda e: self.search())
         self.bar.tag_bind("clear", "<Button-1>", lambda e: self.clear())
         self.bar.itemconfig(self.entry_window, width=max(width - 140, 50))
+
+    def clear(self):
+        self.entry.delete(0, "end")
+        self.dropdown.pack_forget()
+        self.did_you_mean.config(text="")
+        self.results = []
+        self.result_list.delete(0, "end")
+        self.show_text("")
+        self.entry.focus()
