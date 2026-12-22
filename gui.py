@@ -119,3 +119,17 @@ class SearchApp:
             self.dropdown.pack(fill="x", padx=70, before=self.did_you_mean)
         else:
             self.dropdown.pack_forget()
+
+    def enter_dropdown(self, event):
+        if self.dropdown.winfo_ismapped():
+            self.dropdown.focus()
+            self.dropdown.selection_set(0)
+            self.dropdown.activate(0)
+
+    def pick_suggestion(self, event):
+        selected = self.dropdown.curselection()
+        if not selected:
+            return
+        words = tokenize(self.entry.get())
+        words[-1] = self.dropdown.get(selected[0])
+        self.set_query(" ".join(words))
