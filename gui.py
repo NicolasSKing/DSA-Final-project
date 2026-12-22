@@ -15,6 +15,7 @@ BG = "#e8ecfa"
 DARK = "#13111f"
 ACCENT = "#5b4fe9"
 
+
 class SearchApp:
     def __init__(self, root):
         self.idx = SearchIndex(DOCS)
@@ -35,6 +36,7 @@ class SearchApp:
 
         tk.Label(root, text="DSA Search Engine", bg=BG, fg=DARK,
                  font=("Georgia", 26, "bold")).pack(pady=(20, 10))
+
         # rounded search bar drawn on a canvas
         self.bar = tk.Canvas(root, height=64, bg=BG, highlightthickness=0)
         self.bar.pack(fill="x", padx=40)
@@ -161,23 +163,24 @@ class SearchApp:
             self.result_list.insert("end", "No results found.")
         self.show_text("Click a result to read the document.")
 
-        def use_correction(self, event):
-            if self.suggestion:
-                self.set_query(self.suggestion)
+    def use_correction(self, event):
+        if self.suggestion:
+            self.set_query(self.suggestion)
 
-        def show_document(self, event):
-            selected = self.result_list.curselection()
-            if not selected or not self.results:
-                return
-            name = self.results[selected[0]][0]
-            with open(os.path.join(DOCS, name), encoding="utf-8") as f:
-                self.show_text(f.read())
+    def show_document(self, event):
+        selected = self.result_list.curselection()
+        if not selected or not self.results:
+            return
+        name = self.results[selected[0]][0]
+        with open(os.path.join(DOCS, name), encoding="utf-8") as f:
+            self.show_text(f.read())
 
-        def show_text(self, text):
-            self.preview.config(state="normal")
-            self.preview.delete("1.0", "end")
-            self.preview.insert("1.0", text)
-            self.preview.config(state="disabled")
+    def show_text(self, text):
+        self.preview.config(state="normal")
+        self.preview.delete("1.0", "end")
+        self.preview.insert("1.0", text)
+        self.preview.config(state="disabled")
+
 
 if __name__ == "__main__":
     root = tk.Tk()
