@@ -14,3 +14,24 @@ DOCS = os.path.join(BASE, "dataset", "docs")
 BG = "#e8ecfa"
 DARK = "#13111f"
 ACCENT = "#5b4fe9"
+
+class SearchApp:
+    def __init__(self, root):
+        self.idx = SearchIndex(DOCS)
+        self.vocabulary = HashTable()
+        self.trie = Trie()
+        for word, postings in self.idx.index.items():
+            total = 0
+            for name, count in postings.items():
+                total += count
+            self.vocabulary.put(word, total)
+            self.trie.insert(word, total)
+        self.results = []
+        self.suggestion = ""
+
+        root.title("DSA Search Engine")
+        root.geometry("800x680")
+        root.configure(bg=BG)
+
+        tk.Label(root, text="DSA Search Engine", bg=BG, fg=DARK,
+                 font=("Georgia", 26, "bold")).pack(pady=(20, 10))
