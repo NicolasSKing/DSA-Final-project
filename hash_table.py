@@ -23,3 +23,10 @@ class HashTable:
         if self.size > self.capacity * 0.75:
             self._resize()
 
+    def get(self, key, default=None):
+        for k, v in self.buckets[self._hash(key)]:
+            if k == key:
+                return v
+        return default
+
+
