@@ -12,4 +12,14 @@ class HashTable:
             h = (h * 31 + ord(ch)) % self.capacity
         return h
 
-    
+    def put(self, key, value):
+        bucket = self.buckets[self._hash(key)]
+        for pair in bucket:
+            if pair[0] == key:
+                pair[1] = value
+                return
+        bucket.append([key, value])
+        self.size += 1
+        if self.size > self.capacity * 0.75:
+            self._resize()
+
